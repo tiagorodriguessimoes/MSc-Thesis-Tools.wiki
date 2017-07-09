@@ -37,30 +37,30 @@ SVM parameters
 
     -exp=2 (polynomial degree)
 
-#### Multinomial Naive Bayes   
+### Multinomial Naive Bayes   
 
     java -cp $path_to_weka -Xmx1024m weka.classifiers.bayes.NaiveBayesMultinomial  -t train_transformed_file.arff -d mnb_train_transformed_file.model -x 10 -c 1 -o > mnb_train_transformed_file_results_cv.results
 
-#### k-Nearest Neighbors   
+### k-Nearest Neighbors   
 
     java -cp $path_to_weka -Xmx1024m weka.classifiers.lazy.IBk -t train_transformed_file.arff -d knn_train_transformed_file.model -K $k -c 1 -x 2 -o > knn_train_transformed_file_results_cv.results
 
-#### Support Vector Machine
+### Support Vector Machine
 
     java -cp $path_to_weka -Xmx1024m weka.classifiers.functions.SMO -C 1.0 -L 0.001 -P 1.0E-12 -N 0 -V -1 -W 1 -x 10 -o -t train_transformed_file.arff -d svm_train_transformed_file.model -K "weka.classifiers.functions.supportVector.PolyKernel -E $exp" -c 1 > svm_train_transformed_file_results_cv.results
 
 ## Test a classifier
-#### Multinomial Naive Bayes   
+### Multinomial Naive Bayes   
 
     java -cp $path_to_weka -Xmx1024m weka.classifiers.bayes.NaiveBayesMultinomial -l mnb_train_transformed_file.model -T test_transformed_file.arff -c 1 -o -i > mnb_test_transformed_file.results
 
-#### k-Nearest
+### k-Nearest
 
      java -cp "$path_weka" -Xmx1024m weka.classifiers.lazy.IBk -l knn_train_transformed_file.model -T test_transformed_file.arff -c 1 -o -i > knn_test_transformed_file.results
 
-#### Support Vector Machine
+### Support Vector Machine
     java -cp $path_to_weka -Xmx1024m weka.classifiers.functions.SMO -l svm_train_transformed_file.model -T test_transformed_file.arff -c 1 -o -i> svm_test_transformed_file.results
 
 ## Predict
-#### k-Nearest Neighbors   
+### k-Nearest Neighbors   
     java -cp $path_to_weka -Xmx1024m weka.classifiers.lazy.IBk -l knn_train_transformed_file.model -T predict_transformed_file.arff -c 1 -o> knn_predictions.results
